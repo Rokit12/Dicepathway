@@ -6,19 +6,21 @@ Everything is in one file, `index.html`: no build step, no dependencies.
 
 ## Editing products
 
-Products are in the `P` array near the top of the script in `index.html`. Each line is one product:
+Products live in `products.json` (one object per product) and photos in `img/<id>.webp`:
 
-```js
-{id:"l1", c:"laptop", n:"HP Victus 15 Gaming", s:["Core i5-13420H","16GB"], k:"New", p:124999, o:131000, f:1}
+```json
+{"id":"66ea6728-b34","c":"laptop","n":"Dell Pro 14 Plus ...","s":["Core Ultra 7 255U","16GB DDR5"],"k":"New","p":214999,"o":219999,"b":"Dell","f":0,"i":1}
 ```
 
-- `c`: category (`laptop`, `desktop` or `ram`)
-- `n`: name, `s`: spec chips
-- `k`: `New` or `Refurbished`
+- `c`: category (`laptop`, `desktop`, `aio` or `ram`)
+- `n`: name, `s`: spec chips, `b`: brand
+- `k`: `New`, `Ex-UK`, `Refurbished` or empty
 - `p`: price in KSh, `o`: optional old price (shown struck through)
 - `f`: order in the "Featured" sort
+- `i`: 1 if `img/<id>.webp` exists (otherwise a drawing is shown)
+- `st`: optional stock note such as `Limited stock`
 
-The WhatsApp number is set in `SHOP_WHATSAPP` in the same script.
+The WhatsApp number is set in `SHOP_WHATSAPP` in the script in `index.html`. Hero photos are in `hero/`.
 
 ## Hosting
 
