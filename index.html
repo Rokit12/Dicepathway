@@ -15,6 +15,7 @@
    LAYOUT: header, hero band, sticky category bar, product grid, cart drawer, footer */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--soft:light-dark(#f4f2ef,#1c1c20);--ink:light-dark(#141416,#f3f2ef);--mute:light-dark(#5d5d66,#a6a6b0);--line:light-dark(#e4e1dc,#2c2c32);--red:#1d5ee8;--redd:light-dark(#1546b3,#8fb1ff);--yel:#ffc23d;--card:light-dark(#fff,#18181c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media(max-width:760px){:root,:root[data-theme=dark]{color-scheme:light}}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
