@@ -68,7 +68,15 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 </div></header>
 
 <style>
-.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hero{color:#fff;position:relative;overflow:hidden;background:#0f3a9e}
+.car{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:0}.car::-webkit-scrollbar{display:none}
+.sl{flex:0 0 100%;scroll-snap-align:start;background:var(--b);padding-bottom:clamp(64px,6vw,84px)}
+.cnav{position:absolute;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:12px}
+.cb2{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.5);background:rgba(0,0,0,.15);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;padding-bottom:3px}
+.cb2:hover{background:rgba(0,0,0,.3)}
+.dots{display:flex;gap:4px}.dots button{width:28px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+.dots button::after{content:"";width:10px;height:10px;border-radius:5px;background:rgba(255,255,255,.45);transition:width .25s,background .25s}
+.dots button[aria-current=true]::after{width:24px;background:#fff}
 .hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
 .hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
 .hero p{font-size:17px;max-width:46ch;opacity:.92;margin:16px 0 24px}
@@ -78,14 +86,23 @@ header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px s
 .scene .flt{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
 @media(max-width:760px){.hg{grid-template-columns:1fr}.scene{max-height:260px}}
 </style>
-<section class="hero band" id="top"><div class="wrap hg">
-  <div>
-    <h1>Roll with a better machine.</h1>
-    <p>Business-grade laptops, ready-to-work desktops and RAM upgrades, priced against Nairobi's market and tested before they leave our shop.</p>
-    <div class="ctas"><a class="btn" href="#shop" data-go="laptop">Shop laptops</a><a class="btn ghost" href="#shop" data-go="ram">Upgrade your RAM</a></div>
-  </div>
+<section class="hero" id="top" aria-roledescription="carousel" aria-label="Featured">
+<div class="car" id="car" tabindex="0">
+<div class="sl band" style="--b:#1d5ee8" role="group" aria-roledescription="slide" aria-label="1 of 3"><div class="wrap hg">
+  <div><h1>Roll with a better machine.</h1><p>Business-grade laptops, ready-to-work desktops and RAM upgrades, priced against Nairobi's market and tested before they leave our shop.</p><div class="ctas"><a class="btn" href="#shop" data-go="laptop">Shop laptops</a><a class="btn ghost" href="#shop" data-go="ram">Upgrade your RAM</a></div></div>
   <svg class="scene" viewBox="0 0 560 400" role="img" aria-label="A laptop, a desktop tower and memory modules beside a large die"><ellipse cx="290" cy="362" rx="260" ry="22" fill="url(#gShadow)"/><svg x="200" y="40" width="360" height="228" viewBox="0 0 300 190"><ellipse cx="150" cy="180" rx="140" ry="8" fill="url(#gShadow)"/><rect x="14" y="10" width="196" height="122" rx="6" fill="#0d0e11"/><rect x="19" y="15" width="186" height="108" rx="2" fill="url(#gScr)"/><rect x="19" y="15" width="186" height="108" rx="2" fill="url(#gGlow)"/><path d="M19 98c40-20 90-26 186-14v39H19z" fill="#0a1a3d" opacity=".45"/><path d="M19 15h110L74 123H19z" fill="url(#gGlare)"/><rect x="14" y="123" width="196" height="9" rx="0" fill="#1b1d22"/><path d="M98 132h28l6 34H92z" fill="url(#gAlu)"/><rect x="74" y="164" width="76" height="8" rx="4" fill="url(#gAlu)"/><rect x="222" y="34" width="66" height="140" rx="7" fill="url(#gTower)"/><rect x="230" y="44" width="50" height="104" rx="3" fill="url(#pMesh)" opacity=".9"/><rect x="222" y="34" width="66" height="3" rx="1.5" fill="#fff" opacity=".18"/><rect x="252" y="155" width="6" height="6" rx="3" fill="#6aa8ff"/><circle cx="255" cy="158" r="7" fill="#3d7bff" opacity=".25"/><rect x="285" y="40" width="1.5" height="128" fill="#3d7bff" opacity=".7"/></svg><svg x="10" y="120" width="420" height="266" viewBox="0 0 300 190"><ellipse cx="150" cy="176" rx="140" ry="9" fill="url(#gShadow)"/><rect x="48" y="6" width="204" height="136" rx="9" fill="url(#gLid)"/><rect x="55" y="13" width="190" height="118" rx="3" fill="url(#gScr)"/><rect x="55" y="13" width="190" height="118" rx="3" fill="url(#gGlow)"/><path d="M55 104c40-22 90-30 190-18v45H55z" fill="#0a1a3d" opacity=".45"/><rect x="112" y="122" width="76" height="6" rx="3" fill="#fff" opacity=".22"/><path d="M55 13h120L95 131H55z" fill="url(#gGlare)"/><circle cx="150" cy="9.5" r="1.4" fill="#3a3d45"/><path d="M10 142h280l-9 16a6 6 0 0 1-5 3H24a6 6 0 0 1-5-3z" fill="url(#gAlu)"/><path d="M10 142h280v3H10z" fill="#fff" opacity=".55"/><path d="M126 142h48a4 4 0 0 1-4 4h-40a4 4 0 0 1-4-4z" fill="#000" opacity=".18"/></svg><g class="flt"><svg x="150" y="-30" width="240" height="152" viewBox="0 0 300 190"><ellipse cx="150" cy="168" rx="135" ry="8" fill="url(#gShadow)"/><g transform="rotate(-7 150 98)"><rect x="20" y="58" width="260" height="58" rx="4" fill="url(#gHeat)"/><path d="M20 58h260v5H20z" fill="#fff" opacity=".2"/><path d="M40 70h80M40 78h60" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/><rect x="190" y="68" width="74" height="22" rx="3" fill="#1d5ee8"/><rect x="196" y="76" width="40" height="5" rx="2.5" fill="#fff" opacity=".85"/><rect x="20" y="116" width="260" height="12" fill="url(#gPcb)"/><rect x="24" y="128" width="252" height="12" fill="url(#pPins)"/><rect x="146" y="126" width="7" height="16" fill="#f5f5f7"/></g></svg></g><g transform="translate(372 270) rotate(14)"><rect x="0" y="0" width="92" height="92" rx="20" fill="#fff"/><rect x="0" y="0" width="92" height="92" rx="20" fill="url(#gAlu)" opacity=".35"/><g fill="#1d5ee8"><circle cx="24" cy="24" r="8.5"/><circle cx="68" cy="24" r="8.5"/><circle cx="46" cy="46" r="8.5"/><circle cx="24" cy="68" r="8.5"/><circle cx="68" cy="68" r="8.5"/></g></g></svg>
-</div></section>
+</div></div>
+<div class="sl band" style="--b:#1748c2" role="group" aria-roledescription="slide" aria-label="2 of 3"><div class="wrap hg">
+  <div><h1>Desktops ready for the office.</h1><p>Complete sets with monitor, keyboard and mouse, from compact mini PCs to Core i7 workstations, set up with Windows before delivery.</p><div class="ctas"><a class="btn" href="#shop" data-go="desktop">Shop desktops</a><a class="btn ghost" href="https://wa.me/254748033580?text=Hi%20Dicepathway%2C%20I%20need%20a%20desktop" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
+  <svg class="scene" viewBox="0 0 300 190" role="img" aria-label="Desktop computer with monitor and tower"><ellipse cx="150" cy="180" rx="140" ry="8" fill="url(#gShadow)"/><rect x="14" y="10" width="196" height="122" rx="6" fill="#0d0e11"/><rect x="19" y="15" width="186" height="108" rx="2" fill="url(#gScr)"/><rect x="19" y="15" width="186" height="108" rx="2" fill="url(#gGlow)"/><path d="M19 98c40-20 90-26 186-14v39H19z" fill="#0a1a3d" opacity=".45"/><path d="M19 15h110L74 123H19z" fill="url(#gGlare)"/><rect x="14" y="123" width="196" height="9" rx="0" fill="#1b1d22"/><path d="M98 132h28l6 34H92z" fill="url(#gAlu)"/><rect x="74" y="164" width="76" height="8" rx="4" fill="url(#gAlu)"/><rect x="222" y="34" width="66" height="140" rx="7" fill="url(#gTower)"/><rect x="230" y="44" width="50" height="104" rx="3" fill="url(#pMesh)" opacity=".9"/><rect x="222" y="34" width="66" height="3" rx="1.5" fill="#fff" opacity=".18"/><rect x="252" y="155" width="6" height="6" rx="3" fill="#6aa8ff"/><circle cx="255" cy="158" r="7" fill="#3d7bff" opacity=".25"/><rect x="285" y="40" width="1.5" height="128" fill="#3d7bff" opacity=".7"/></svg>
+</div></div>
+<div class="sl band" style="--b:#0f3a9e" role="group" aria-roledescription="slide" aria-label="3 of 3"><div class="wrap hg">
+  <div><h1>More RAM, less waiting.</h1><p>Laptop and desktop memory from 4GB to 32GB. Send us your computer's model and we'll tell you which module fits.</p><div class="ctas"><a class="btn" href="#shop" data-go="ram">Shop RAM</a><a class="btn ghost" href="https://wa.me/254748033580?text=Hi%20Dicepathway%2C%20which%20RAM%20fits%20my%20computer%3F" target="_blank" rel="noopener">Check what fits</a></div></div>
+  <svg class="scene" viewBox="0 0 560 400" role="img" aria-label="Desktop and laptop memory modules"><svg x="40" y="10" width="460" height="292" viewBox="0 0 300 190"><ellipse cx="150" cy="168" rx="135" ry="8" fill="url(#gShadow)"/><g transform="rotate(-7 150 98)"><rect x="20" y="58" width="260" height="58" rx="4" fill="url(#gHeat)"/><path d="M20 58h260v5H20z" fill="#fff" opacity=".2"/><path d="M40 70h80M40 78h60" stroke="#fff" stroke-opacity=".12" stroke-width="3" stroke-linecap="round"/><rect x="190" y="68" width="74" height="22" rx="3" fill="#1d5ee8"/><rect x="196" y="76" width="40" height="5" rx="2.5" fill="#fff" opacity=".85"/><rect x="20" y="116" width="260" height="12" fill="url(#gPcb)"/><rect x="24" y="128" width="252" height="12" fill="url(#pPins)"/><rect x="146" y="126" width="7" height="16" fill="#f5f5f7"/></g></svg><svg x="110" y="160" width="420" height="266" viewBox="0 0 300 190"><ellipse cx="150" cy="168" rx="135" ry="8" fill="url(#gShadow)"/><g transform="rotate(-7 150 98)"><rect x="22" y="56" width="256" height="72" rx="4" fill="url(#gPcb)"/><rect x="38" y="66" width="30" height="34" rx="2" fill="url(#gChip)"/><rect x="38" y="66" width="30" height="3" fill="#fff" opacity=".12"/><rect x="76" y="66" width="30" height="34" rx="2" fill="url(#gChip)"/><rect x="76" y="66" width="30" height="3" fill="#fff" opacity=".12"/><rect x="114" y="66" width="30" height="34" rx="2" fill="url(#gChip)"/><rect x="114" y="66" width="30" height="3" fill="#fff" opacity=".12"/><rect x="170" y="66" width="30" height="34" rx="2" fill="url(#gChip)"/><rect x="170" y="66" width="30" height="3" fill="#fff" opacity=".12"/><rect x="208" y="66" width="30" height="34" rx="2" fill="url(#gChip)"/><rect x="208" y="66" width="30" height="3" fill="#fff" opacity=".12"/><rect x="246" y="66" width="30" height="34" rx="2" fill="url(#gChip)"/><rect x="246" y="66" width="30" height="3" fill="#fff" opacity=".12"/><rect x="150" y="104" width="12" height="10" rx="1" fill="#1d1f24"/><rect x="38" y="104" width="100" height="12" rx="2" fill="#f2f2f2"/><rect x="42" y="108" width="60" height="3" rx="1.5" fill="#888"/><rect x="26" y="128" width="248" height="12" fill="url(#pPins)"/><rect x="118" y="126" width="7" height="16" fill="#f5f5f7"/></g></svg></svg>
+</div></div>
+</div>
+<div class="cnav"><button class="cb2" id="prev" aria-label="Previous slide">‹</button><div class="dots" id="dots"><button aria-label="Go to slide 1" data-dot="0"></button><button aria-label="Go to slide 2" data-dot="1"></button><button aria-label="Go to slide 3" data-dot="2"></button></div><button class="cb2" id="next" aria-label="Next slide">›</button></div>
+</section>
 
 <style>
 .bar{position:sticky;top:65px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -318,6 +335,19 @@ $("#co").addEventListener("submit",e=>{
   $("#cp").onclick=()=>navigator.clipboard.writeText(msg).then(()=>toast("Order copied"),()=>toast("Copy blocked — select the text manually"));
 });
 render();drawCart();
+const car=$("#car"),dots=[...document.querySelectorAll("[data-dot]")],N=dots.length;let cur=0,auto;
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const go=i=>{cur=(i+N)%N;car.scrollTo({left:cur*car.clientWidth,behavior:still?"auto":"smooth"})};
+const mark=()=>{cur=Math.round(car.scrollLeft/car.clientWidth);dots.forEach((d,i)=>d.setAttribute("aria-current",i==cur))};
+let st;car.addEventListener("scroll",()=>{clearTimeout(st);st=setTimeout(mark,60)});
+dots.forEach((d,i)=>d.onclick=()=>{go(i);stop()});
+$("#prev").onclick=()=>{go(cur-1);stop()};$("#next").onclick=()=>{go(cur+1);stop()};
+car.addEventListener("keydown",e=>{if(e.key=="ArrowRight"){go(cur+1);stop()}if(e.key=="ArrowLeft"){go(cur-1);stop()}});
+const start=()=>{if(!still&&!auto)auto=setInterval(()=>go(cur+1),6000)},stop=()=>{clearInterval(auto);auto=null};
+const hero=$(".hero");hero.addEventListener("mouseenter",stop);hero.addEventListener("mouseleave",start);hero.addEventListener("focusin",stop);car.addEventListener("touchstart",stop,{passive:true});
+addEventListener("resize",()=>car.scrollTo({left:cur*car.clientWidth}));
+mark();start();
+
 }
 </script>
 </body>
