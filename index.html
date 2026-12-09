@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dicepathway</title>
+<meta name="claude:search" content="An online computer shop for Dicepathway selling laptops, desktops and RAM upgrades in Kenyan shillings. Visitors browse a catalog, search and filter by category and condition, add items to a cart and send the order by WhatsApp. Bold blue and white storefront with a dice logo and illustrated product cards. Similar to an electronics e-commerce site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident Nairobi computer shop, quick and trustworthy
+   IDEA: a die — six pips = six reasons; every product a roll you can't lose
+   PICTURE: layered scene of laptop, tower and RAM stick with a big red die
+   COLOUR and TYPE: electric blue dominant, ink black support, warm yellow accent; Archivo 800 + Inter
+   LAYOUT: header, hero band, sticky category bar, product grid, cart drawer, footer */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121214);--soft:light-dark(#f4f2ef,#1c1c20);--ink:light-dark(#141416,#f3f2ef);--mute:light-dark(#5d5d66,#a6a6b0);--line:light-dark(#e4e1dc,#2c2c32);--red:#1d5ee8;--redd:light-dark(#1546b3,#8fb1ff);--yel:#ffc23d;--card:light-dark(#fff,#18181c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.btn{min-height:44px;padding:0 18px;border-radius:10px;border:0;background:var(--red);color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:7px 16px}
+header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:800 21px Archivo,sans-serif}
+.logo small{display:block;font:500 11px Inter;color:var(--mute);letter-spacing:.02em}
+.srch{flex:1 1 260px;display:flex;align-items:center;background:var(--soft);border-radius:10px;padding:0 12px;border:1.5px solid transparent}
+.srch:focus-within{border-color:var(--red)}
+.srch input{border:0;background:none;height:44px;width:100%;font-size:16px;outline:0}
+.cartb{position:relative;background:var(--soft);color:var(--ink)}
+.cartb b{position:absolute;top:-6px;right:-6px;background:var(--red);color:#fff;font-size:12px;min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;padding:0 5px}
+</style>
+<div class="top">Countrywide delivery · Order on WhatsApp: +254 748 033 580 · Warranty on every machine</div>
+<header><div class="hd">
+  <a class="logo" href="#top" aria-label="Dicepathway home">
+    <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#1d5ee8"/><g fill="#fff"><circle cx="12" cy="12" r="3.4"/><circle cx="20" cy="20" r="3.4"/><circle cx="28" cy="28" r="3.4"/><circle cx="28" cy="12" r="3.4"/><circle cx="12" cy="28" r="3.4"/></g></svg>
+    <span>Dicepathway<small>Laptops · Desktops · Memory</small></span></a>
+  <label class="srch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" placeholder="Search ThinkPad, i7, 16GB, DDR4…" aria-label="Search products"></label>
+  <button class="btn cartb" id="openCart" aria-label="Open cart"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4h2l2.4 11h11L21 7H6.2"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>Cart<b id="cnt">0</b></button>
+</div></header>
+
+<style>
+.hero{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(36px,5.4vw,60px);font-weight:800}
+.hero p{font-size:17px;max-width:46ch;opacity:.92;margin:16px 0 24px}
+.hero .btn{background:#fff;color:#141416}.hero .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.pips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;font-size:14px}
+.pips div{background:rgba(0,0,0,.16);border-radius:10px;padding:10px 12px}.pips b{display:block;font:800 20px Archivo}
+.scene{width:100%;height:auto;display:block;max-height:420px}
+.scene .flt{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+@media(max-width:760px){.hg{grid-template-columns:1fr}.scene{max-height:260px}}
+</style>
+<section class="hero band" id="top"><div class="wrap hg">
+  <div>
+    <h1>Roll with a better machine.</h1>
+    <p>Business-grade laptops, ready-to-work desktops and RAM upgrades, priced against Nairobi's market and tested before they leave our shop.</p>
+    <div class="ctas"><a class="btn" href="#shop" data-go="laptop">Shop laptops</a><a class="btn ghost" href="#shop" data-go="ram">Upgrade your RAM</a></div>
+    <div class="pips"><div><b id="nL">0</b>laptops</div><div><b id="nD">0</b>desktops</div><div><b id="nR">0</b>RAM modules</div></div>
+  </div>
+  <svg class="scene" viewBox="0 0 560 400" role="img" aria-label="A laptop, a desktop tower and a RAM stick beside a large die">
+    <defs><linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2b2f3a"/><stop offset="1" stop-color="#0d0f14"/></linearGradient>
+    <linearGradient id="sh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".28"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+    <ellipse cx="290" cy="356" rx="250" ry="22" fill="#000" opacity=".18"/>
+    <!-- tower -->
+    <rect x="392" y="96" width="120" height="252" rx="12" fill="#17181c"/><rect x="392" y="96" width="12" height="252" rx="6" fill="#2a2c33"/>
+    <rect x="418" y="122" width="72" height="8" rx="4" fill="#3a3d46"/><rect x="418" y="138" width="72" height="8" rx="4" fill="#3a3d46"/>
+    <circle cx="452" cy="306" r="14" fill="none" stroke="#ffc23d" stroke-width="3"/><circle cx="452" cy="306" r="4" fill="#ffc23d"/>
+    <g fill="#2f323a"><circle cx="430" cy="200" r="3"/><circle cx="444" cy="200" r="3"/><circle cx="458" cy="200" r="3"/><circle cx="472" cy="200" r="3"/><circle cx="430" cy="214" r="3"/><circle cx="444" cy="214" r="3"/><circle cx="458" cy="214" r="3"/><circle cx="472" cy="214" r="3"/></g>
+    <!-- laptop -->
+    <path d="M88 110h250a12 12 0 0 1 12 12v170H76V122a12 12 0 0 1 12-12z" fill="#1d1f25"/>
+    <rect x="92" y="126" width="242" height="152" rx="4" fill="url(#scr)"/>
+    <rect x="108" y="144" width="96" height="10" rx="5" fill="#1d5ee8"/><rect x="108" y="164" width="150" height="7" rx="3.5" fill="#fff" opacity=".35"/><rect x="108" y="178" width="120" height="7" rx="3.5" fill="#fff" opacity=".2"/>
+    <rect x="108" y="206" width="56" height="54" rx="6" fill="#fff" opacity=".1"/><rect x="172" y="206" width="56" height="54" rx="6" fill="#fff" opacity=".1"/><rect x="236" y="206" width="56" height="54" rx="6" fill="#ffc23d" opacity=".75"/>
+    <path d="M40 292h346l-22 34H62z" fill="#c9cbd1"/><path d="M40 292h346v6H40z" fill="#e8e9ed"/><rect x="180" y="302" width="66" height="8" rx="4" fill="#a9acb5"/>
+    <!-- ram -->
+    <g class="flt"><g transform="rotate(-8 230 60)"><rect x="130" y="40" width="210" height="44" rx="4" fill="#0f6a3b"/><g fill="#1b1d22"><rect x="142" y="48" width="26" height="22" rx="2"/><rect x="176" y="48" width="26" height="22" rx="2"/><rect x="210" y="48" width="26" height="22" rx="2"/><rect x="268" y="48" width="26" height="22" rx="2"/><rect x="302" y="48" width="26" height="22" rx="2"/></g><rect x="130" y="78" width="210" height="6" fill="#ffc23d"/><rect x="240" y="76" width="8" height="8" fill="#1d5ee8"/></g></g>
+    <!-- die -->
+    <g transform="translate(250 250) rotate(12)"><rect x="0" y="0" width="96" height="96" rx="20" fill="#fff"/><rect x="0" y="70" width="96" height="26" rx="12" fill="url(#sh)" opacity=".35"/><g fill="#1d5ee8"><circle cx="26" cy="26" r="9"/><circle cx="70" cy="26" r="9"/><circle cx="48" cy="48" r="9"/><circle cx="26" cy="70" r="9"/><circle cx="70" cy="70" r="9"/></g></g>
+  </svg>
+</div></section>
+
+<style>
+.bar{position:sticky;top:65px;z-index:10;background:var(--bg);border-bottom:1px solid var(--line)}
+.bi{max-width:1240px;margin:0 auto;padding:10px max(5vw,16px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tabs{display:flex;gap:6px;flex-wrap:nowrap}
+.tab{min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;white-space:nowrap}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bi select{min-height:40px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:0 10px;font-size:15px}
+.bi .sp{flex:1}
+@media(max-width:760px){.bar{top:0;position:relative}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;display:flex;flex-direction:column;overflow:hidden;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(0,0,0,.4)}
+.ph{background:var(--soft);aspect-ratio:16/10;display:grid;place-items:center;position:relative}
+.ph svg{width:70%;height:auto}
+.tag{position:absolute;top:10px;left:10px;font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.tag.new{background:var(--yel);color:#141416}
+.cb{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.cb h3{font-size:17px;line-height:1.25}
+.specs{display:flex;flex-wrap:wrap;gap:5px}.specs span{font-size:12.5px;background:var(--soft);padding:2px 8px;border-radius:6px;color:var(--mute)}
+.pr{display:flex;align-items:baseline;gap:8px;margin-top:auto;padding-top:6px}
+.pr b{font:800 21px Archivo;white-space:nowrap}.pr s{color:var(--mute);font-size:14px;white-space:nowrap}
+.cb .btn{width:100%}
+.wa{background:#1fa855}.wa:hover{background:#178a45}
+.acts{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.acts .ghost{width:auto;padding:0 14px}
+.fab{position:fixed;right:18px;bottom:18px;z-index:30;width:60px;height:60px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px rgba(0,0,0,.45)}
+.fab svg{width:30px;height:30px}
+
+@media(max-width:600px){
+ .hd{gap:10px;padding:8px 14px}.logo{font-size:18px}.logo small{display:none}.logo svg{width:32px;height:32px}
+ .hd .srch{order:3;flex-basis:100%}.cartb{margin-left:auto;padding:0 14px}
+ .top{font-size:12px}
+ .hero h1{font-size:34px}.hero p{font-size:16px;margin:12px 0 18px}.ctas .btn{flex:1 1 140px;text-align:center;line-height:1.2;padding:6px 14px}
+ .pips{gap:6px;font-size:13px}.pips b{font-size:18px}
+ .bi{padding:8px 14px;gap:8px}.bi .sp{display:none}.tabs{width:100%}.bi select{flex:1 1 0}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .cb{padding:10px 10px 12px;gap:6px}.cb h3{font-size:14.5px}
+ .specs span{font-size:11.5px;padding:1px 6px}.specs span:nth-child(n+4){display:none}
+ .pr{flex-wrap:wrap;gap:2px 6px}.pr b{font-size:17px}.pr s{font-size:13px}
+ .acts{grid-template-columns:1fr}.acts .btn{font-size:14px;padding:6px 8px;width:100%;text-align:center;line-height:1.2}.acts .wa svg{display:none}
+ .tag{font-size:11px;top:6px;left:6px}
+ .fab{width:54px;height:54px;right:14px;bottom:14px}
+ .toast{bottom:84px}
+}
+@media(max-width:340px){.grid{grid-template-columns:1fr}}
+.empty{grid-column:1/-1;text-align:center;padding:60px 16px;color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.shead{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.shead h2{font-size:clamp(28px,3.4vw,38px)}
+</style>
+<div class="bar"><div class="bi">
+  <div class="tabs scroll" role="group" aria-label="Category">
+    <button class="tab" data-c="all" aria-pressed="true">All</button>
+    <button class="tab" data-c="laptop" aria-pressed="false">Laptops</button>
+    <button class="tab" data-c="desktop" aria-pressed="false">Desktops</button>
+    <button class="tab" data-c="ram" aria-pressed="false">RAM</button>
+  </div>
+  <span class="sp"></span>
+  <select id="cond" aria-label="Condition"><option value="">Any condition</option><option>New</option><option>Refurbished</option></select>
+  <select id="sort" aria-label="Sort"><option value="feat">Featured</option><option value="lo">Price: low to high</option><option value="hi">Price: high to low</option></select>
+</div></div>
+
+<section class="band" id="shop"><div class="wrap">
+  <div class="shead"><h2 id="stitle">All products</h2><span id="scount" style="color:var(--mute)"></span></div>
+  <div class="grid" id="grid"></div>
+  <p class="note">Prices in KSh, benchmarked against Jumia Kenya and Nairobi dealers in December 2026; final price and stock are confirmed when you order.</p>
+</div></section>
+
+<style>
+.why{background:var(--soft)}
+.wg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.wg div{background:var(--card);border-radius:14px;padding:20px;border:1px solid var(--line)}
+.wg h3{font-size:19px;margin:12px 0 6px}.wg p{margin:0;color:var(--mute);font-size:15px}
+@media(max-width:760px){.wg{grid-template-columns:1fr}}
+</style>
+<section class="band why" id="why"><div class="wrap">
+  <h2 style="font-size:clamp(28px,3.4vw,38px)">Why buy from Dicepathway</h2>
+  <div class="wg">
+    <div><svg width="36" height="36" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="#1d5ee8"/><circle cx="20" cy="20" r="4" fill="#fff"/></svg><h3>Tested before dispatch</h3><p>Every refurbished machine gets a battery, keyboard, screen and storage check, with a clean Windows install.</p></div>
+    <div><svg width="36" height="36" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="#1d5ee8"/><g fill="#fff"><circle cx="13" cy="13" r="3.6"/><circle cx="27" cy="27" r="3.6"/></g></svg><h3>Warranty you can use</h3><p>Shop warranty on refurbished units and manufacturer warranty on new ones, handled at our counter.</p></div>
+    <div><svg width="36" height="36" viewBox="0 0 40 40"><rect x="2" y="2" width="36" height="36" rx="9" fill="#1d5ee8"/><g fill="#fff"><circle cx="12" cy="12" r="3.4"/><circle cx="20" cy="20" r="3.4"/><circle cx="28" cy="28" r="3.4"/></g></svg><h3>Free RAM fitting</h3><p>Buy memory from us and we fit it free, and confirm it matches your machine before you pay.</p></div>
+  </div>
+</div></section>
+
+<style>
+footer{background:#141416;color:#e9e8e4}
+.fg{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h3{font-size:16px;margin-bottom:10px;color:#fff}footer p,footer a{color:#b9b8b3;font-size:15px;margin:0 0 6px;display:block;text-decoration:none}
+footer a:hover{color:#fff}.blank{border-bottom:1px dashed #6b6a66;display:inline-block;min-width:160px}
+@media(max-width:760px){.fg{grid-template-columns:1fr}}
+</style>
+<footer class="band"><div class="wrap fg">
+  <div><a class="logo" href="#top" style="color:#fff"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="9" fill="#1d5ee8"/><g fill="#fff"><circle cx="12" cy="12" r="3.4"/><circle cx="20" cy="20" r="3.4"/><circle cx="28" cy="28" r="3.4"/><circle cx="28" cy="12" r="3.4"/><circle cx="12" cy="28" r="3.4"/></g></svg>Dicepathway</a>
+  <p style="margin-top:10px">Laptops, desktops and memory for students, offices and gamers across Kenya.</p></div>
+  <div><h3>Shop</h3><a href="#shop" data-go="laptop">Laptops</a><a href="#shop" data-go="desktop">Desktops</a><a href="#shop" data-go="ram">RAM</a></div>
+  <div><h3>Visit or call</h3><p>Shop: <span class="blank"></span></p><p>Phone / WhatsApp: <span class="blank" id="phoneTxt"></span></p><p>Mon–Sat, 8:30am–6:30pm</p></div>
+</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.ov.on{opacity:1;pointer-events:auto}
+.dr{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg);z-index:41;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.dr.on{transform:none}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:22px}.x{width:44px;height:44px;border-radius:10px;border:0;background:var(--soft);font-size:22px}
+.db{flex:1;overflow-y:auto;padding:14px 18px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.li h4{margin:0;font-size:15px;font-weight:600}.li .p{font-weight:700;white-space:nowrap;text-align:right}
+.qty{display:flex;align-items:center;gap:4px}.qty button{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--line);background:var(--bg);font-size:18px}
+.qty span{min-width:28px;text-align:center}.rm{border:0;background:none;color:var(--redd);font-size:14px;text-decoration:underline;justify-self:end}
+.df{padding:16px 18px;border-top:1px solid var(--line);display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font:800 22px Archivo}
+.df input,.df select{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font-size:16px;background:var(--bg)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ok{background:var(--soft);border-radius:10px;padding:12px;font-size:14px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:50;transition:transform .25s;font-weight:500}
+.toast.on{transform:translate(-50%,0)}
+</style>
+<div class="ov" id="ov"></div>
+<aside class="dr" id="dr" aria-label="Cart" aria-hidden="true">
+  <div class="dh"><h2>Your cart</h2><button class="x" id="closeCart" aria-label="Close cart">×</button></div>
+  <div class="db" id="lines"></div>
+  <form class="df" id="co">
+    <div class="tot"><span>Total</span><span id="tot">KSh 0</span></div>
+    <input id="nm" required placeholder="Your name" autocomplete="name">
+    <div class="row2"><input id="ph" required placeholder="Phone (07…)" inputmode="tel" autocomplete="tel"><input id="loc" required placeholder="Town / area"></div>
+    <select id="pay"><option>M-Pesa on delivery</option><option>M-Pesa before dispatch</option><option>Cash at the shop</option></select>
+    <button class="btn wa" type="submit">Place order on WhatsApp</button>
+    <div id="done"></div>
+  </form>
+</aside>
+<a class="fab" href="https://wa.me/254748033580?text=Hi%20Dicepathway%2C%20I%20would%20like%20to%20order" target="_blank" rel="noopener" aria-label="Chat with Dicepathway on WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.3z"/></svg></a>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SHOP_WHATSAPP = "254748033580";
+const P = [
+ // Laptops (refurbished prices from Jumia Kenya listings; new models from Saruk's catalog at indicative prices)
+ {id:"l1",c:"laptop",n:"HP Victus 15 Gaming",s:["Core i5-13420H","16GB","512GB SSD","RTX 4050 6GB","15.6\" FHD"],k:"New",p:124999,o:131000,f:1},
+ {id:"l2",c:"laptop",n:"Lenovo IdeaPad Slim 3 14",s:["Core i7-13620H","16GB DDR5","512GB SSD","14\" WUXGA"],k:"New",p:91999,o:96000,f:2},
+ {id:"l3",c:"laptop",n:"Lenovo ThinkPad X13",s:["Core i5 11th Gen","16GB","256GB SSD","13.3\""],k:"Refurbished",p:35999,f:3},
+ {id:"l4",c:"laptop",n:"HP EliteBook x360 1030 G8",s:["Core i7-1185G7","8GB","256GB SSD","13.3\" touch"],k:"Refurbished",p:48999,f:4},
+ {id:"l5",c:"laptop",n:"Dell Pro 14 Plus",s:["Core Ultra 7 255U","16GB DDR5","512GB SSD","14\" FHD+"],k:"New",p:164999,o:170000,f:9},
+ {id:"l6",c:"laptop",n:"HP 15-fd0071na",s:["Core 5 120U","16GB DDR4","512GB SSD","15.6\" FHD"],k:"New",p:71999,o:76500,f:6},
+ {id:"l7",c:"laptop",n:"MSI Modern 14",s:["Core i5-1334U","8GB DDR5","512GB SSD","14\" FHD"],k:"New",p:67999,o:73900,f:11},
+ {id:"l8",c:"laptop",n:"HP EliteBook 850 G5",s:["Core i7-8665U","8GB","256GB NVMe","15.6\""],k:"Refurbished",p:30000,f:7},
+ {id:"l9",c:"laptop",n:"HP ProBook 640 G5",s:["Core i5 8th Gen","8GB","256GB SSD","14\"","Windows 11"],k:"Refurbished",p:24699,f:5},
+ {id:"l10",c:"laptop",n:"Lenovo ThinkPad T460s",s:["Core i5","8GB","256GB SSD","14\""],k:"Refurbished",p:22499,f:10},
+ {id:"l11",c:"laptop",n:"Dell Latitude 7280",s:["Core i5","8GB DDR4","256GB SSD","Windows 10 Pro"],k:"Refurbished",p:21499,f:12},
+ {id:"l12",c:"laptop",n:"Dell Latitude 7320",s:["Core i5-1145G7","16GB","256GB NVMe","13.3\" touch"],k:"Refurbished",p:51999,o:59000,f:8},
+ {id:"l13",c:"laptop",n:"HP ZBook Power 15 G9",s:["Core i7 12th Gen","32GB","512GB SSD","RTX A2000 8GB"],k:"Refurbished",p:134999,o:142000,f:13},
+ {id:"l14",c:"laptop",n:"Lenovo ThinkPad X250",s:["Core i5","8GB","256GB SSD","12.5\""],k:"Refurbished",p:15990,f:14},
+ // Desktops (Jumia Kenya listings)
+ {id:"d1",c:"desktop",n:"HP EliteDesk 800 G3 Mini + 19\" monitor",s:["Core i7 6th Gen","8GB","256GB SSD","Windows 11 Pro"],k:"Refurbished",p:31800,f:1},
+ {id:"d2",c:"desktop",n:"HP ProDesk 600 G3 Mini + 19\" monitor",s:["Core i5 6th Gen","8GB","256GB SSD","Windows 11 Pro"],k:"Refurbished",p:29500,f:2},
+ {id:"d3",c:"desktop",n:"HP Z240 Tower Workstation",s:["Core i7-6700","16GB","512GB SSD","4GB graphics"],k:"Refurbished",p:48020,f:3},
+ {id:"d4",c:"desktop",n:"Lenovo V530",s:["Core i5 8th Gen","8GB","256GB SSD","Windows 11"],k:"Refurbished",p:27999,f:4},
+ {id:"d5",c:"desktop",n:"Dell OptiPlex complete set",s:["Core i5 3.0GHz","8GB","500GB HDD","19\" monitor"],k:"Refurbished",p:20000,f:5},
+ {id:"d6",c:"desktop",n:"Lenovo ThinkCentre Tiny",s:["Core i5","8GB","256GB SSD","Windows 10"],k:"Refurbished",p:14400,f:6},
+ {id:"d7",c:"desktop",n:"HP EliteDesk 800 G1 Mini",s:["Core i5","8GB","500GB HDD","Windows 11 + Office"],k:"Refurbished",p:11700,f:7},
+ {id:"d8",c:"desktop",n:"Leaderhub LP1C Mini PC",s:["Intel N100","8GB","512GB SSD","Keyboard + mouse"],k:"New",p:35882,f:8},
+ {id:"d9",c:"desktop",n:"Leaderhub AD8 Mini PC",s:["Ryzen 7 H 255","32GB","1TB NVMe"],k:"New",p:94360,f:9},
+ {id:"d10",c:"desktop",n:"Asus Gaming PC",s:["Core i5 12th Gen","32GB","1TB SSD"],k:"New",p:100000,f:10},
+ // RAM (Jumia Kenya listings)
+ {id:"r1",c:"ram",n:"Dahua 16GB DDR4 3200 Laptop",s:["SO-DIMM","16GB","3200MHz"],k:"New",p:5050,o:8000,f:1},
+ {id:"r2",c:"ram",n:"Crucial 8GB DDR4 2666 Laptop",s:["SO-DIMM","8GB","2666MHz"],k:"New",p:4700,o:6000,f:2},
+ {id:"r3",c:"ram",n:"Lexar 8GB DDR4 3200 Laptop",s:["SO-DIMM","8GB","3200MHz"],k:"New",p:7000,o:9000,f:3},
+ {id:"r4",c:"ram",n:"Laptop DDR4 16GB",s:["SO-DIMM","16GB","DDR4"],k:"New",p:9025,o:15000,f:4},
+ {id:"r5",c:"ram",n:"32GB DDR4 2666 Laptop",s:["SO-DIMM","32GB","2666MHz"],k:"New",p:22000,f:5},
+ {id:"r6",c:"ram",n:"Samsung 4GB DDR4 Laptop",s:["SO-DIMM","4GB","DDR4"],k:"New",p:4000,o:6000,f:6},
+ {id:"r7",c:"ram",n:"Kingston 4GB DDR3 Laptop",s:["SO-DIMM","4GB","PC3"],k:"New",p:2499,o:4500,f:7},
+ {id:"r8",c:"ram",n:"Lexar 16GB DDR4 3200 Desktop",s:["DIMM","16GB","3200MHz"],k:"New",p:11250,f:8},
+ {id:"r9",c:"ram",n:"Samsung 8GB DDR4 Desktop",s:["DIMM","8GB","DDR4"],k:"New",p:8700,o:14000,f:9},
+ {id:"r10",c:"ram",n:"8GB DDR4 2666 Desktop",s:["DIMM","8GB","2666MHz"],k:"New",p:6500,o:7000,f:10}
+];
+const ART={
+ laptop:`<svg viewBox="0 0 200 125"><path d="M38 10h124a8 8 0 0 1 8 8v82H30V18a8 8 0 0 1 8-8z" fill="#1d1f25"/><rect x="38" y="18" width="124" height="74" rx="3" fill="#2b2f3a"/><rect x="48" y="28" width="46" height="6" rx="3" fill="#1d5ee8"/><rect x="48" y="42" width="80" height="4" rx="2" fill="#fff" opacity=".3"/><rect x="48" y="52" width="60" height="4" rx="2" fill="#fff" opacity=".18"/><path d="M10 100h180l-12 16H22z" fill="#c9cbd1"/><rect x="86" y="104" width="28" height="4" rx="2" fill="#a9acb5"/></svg>`,
+ desktop:`<svg viewBox="0 0 200 125"><rect x="16" y="14" width="118" height="78" rx="6" fill="#1d1f25"/><rect x="22" y="20" width="106" height="62" rx="3" fill="#2b2f3a"/><rect x="30" y="28" width="40" height="6" rx="3" fill="#1d5ee8"/><rect x="30" y="42" width="70" height="4" rx="2" fill="#fff" opacity=".3"/><rect x="66" y="92" width="18" height="14" fill="#9a9da6"/><rect x="48" y="104" width="54" height="6" rx="3" fill="#c9cbd1"/><rect x="146" y="22" width="40" height="88" rx="6" fill="#17181c"/><circle cx="166" cy="94" r="6" fill="none" stroke="#ffc23d" stroke-width="2"/><rect x="154" y="34" width="24" height="4" rx="2" fill="#3a3d46"/><rect x="154" y="42" width="24" height="4" rx="2" fill="#3a3d46"/></svg>`,
+ ram:`<svg viewBox="0 0 200 125"><g transform="rotate(-6 100 62)"><rect x="18" y="44" width="164" height="38" rx="3" fill="#0f6a3b"/><g fill="#1b1d22"><rect x="28" y="51" width="22" height="20" rx="2"/><rect x="56" y="51" width="22" height="20" rx="2"/><rect x="84" y="51" width="22" height="20" rx="2"/><rect x="122" y="51" width="22" height="20" rx="2"/><rect x="150" y="51" width="22" height="20" rx="2"/></g><rect x="18" y="77" width="164" height="5" fill="#ffc23d"/><rect x="108" y="75" width="6" height="7" fill="#1d5ee8"/></g></svg>`
+};
+const NAME={all:"All products",laptop:"Laptops",desktop:"Desktops",ram:"RAM & memory"};
+const $=s=>document.querySelector(s),esc=t=>String(t).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const waLink=m=>"https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(m);
+const ksh=n=>"KSh "+n.toLocaleString("en-KE");
+let cat="all",cart={};
+try{cart=JSON.parse(localStorage.getItem("dice-cart")||"{}")||{}}catch(e){cart={}}
+const save=()=>{try{localStorage.setItem("dice-cart",JSON.stringify(cart))}catch(e){}};
+$("#nL").textContent=P.filter(x=>x.c=="laptop").length;$("#nD").textContent=P.filter(x=>x.c=="desktop").length;$("#nR").textContent=P.filter(x=>x.c=="ram").length;
+if(SHOP_WHATSAPP){const a=document.createElement("a");a.href="https://wa.me/"+SHOP_WHATSAPP;a.target="_blank";a.rel="noopener";a.style.cssText="display:inline;color:#fff";a.textContent="+254 748 033 580";const pt=$("#phoneTxt");pt.className="";pt.append(a)}
+
+function render(){
+  const q=$("#q").value.trim().toLowerCase(),cd=$("#cond").value,so=$("#sort").value;
+  let L=P.filter(x=>(cat=="all"||x.c==cat)&&(!cd||x.k==cd)&&(!q||(x.n+" "+x.s.join(" ")+" "+x.c).toLowerCase().includes(q)));
+  L.sort(so=="lo"?(a,b)=>a.p-b.p:so=="hi"?(a,b)=>b.p-a.p:(a,b)=>a.f-b.f||a.c.localeCompare(b.c));
+  $("#stitle").textContent=NAME[cat];$("#scount").textContent=L.length+" item"+(L.length==1?"":"s");
+  $("#grid").innerHTML=L.length?L.map(x=>`<article class="card"><div class="ph"><span class="tag${x.k=="New"?" new":""}">${x.k}</span>${ART[x.c]}</div><div class="cb"><h3>${esc(x.n)}</h3><div class="specs">${x.s.map(t=>`<span>${esc(t)}</span>`).join("")}</div><div class="pr"><b>${ksh(x.p)}</b>${x.o?`<s>${ksh(x.o)}</s>`:""}</div><div class="acts"><a class="btn wa" href="${waLink("Hi Dicepathway, I would like to order:\n1 × "+x.n+" ("+x.s.join(", ")+")\nPrice: "+ksh(x.p))}" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2s.2-1.1.1-1.2l-.4-.3z"/></svg>Order on WhatsApp</a><button class="btn ghost" data-add="${x.id}" aria-label="Add ${esc(x.n)} to cart">+ Cart</button></div></div></article>`).join("")
+   :`<div class="empty">Nothing matches “${esc(q)}”. Try a brand, a processor like i5, or a size like 16GB.</div>`;
+}
+function drawCart(){
+  const ids=Object.keys(cart).filter(i=>P.find(x=>x.id==i));let n=0,t=0;
+  $("#lines").innerHTML=ids.length?ids.map(i=>{const x=P.find(y=>y.id==i),q=cart[i];n+=q;t+=q*x.p;
+    return `<div class="li"><h4>${esc(x.n)}</h4><span class="p">${ksh(x.p*q)}</span><div class="qty"><button data-dec="${i}" aria-label="Fewer">−</button><span>${q}</span><button data-inc="${i}" aria-label="More">+</button></div><button class="rm" data-rm="${i}">Remove</button></div>`}).join("")
+   :`<p style="color:var(--mute);padding:30px 0;text-align:center">Your cart is empty. Add a laptop, desktop or RAM to get started.</p>`;
+  $("#cnt").textContent=n;$("#tot").textContent=ksh(t);save();
+}
+let tt;const toast=m=>{const e=$("#toast");e.textContent=m;e.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("on"),1800)};
+const setCat=c=>{cat=c;document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==c));render()};
+const open=v=>{$("#dr").classList.toggle("on",v);$("#ov").classList.toggle("on",v);$("#dr").setAttribute("aria-hidden",!v);if(v)$("#closeCart").focus()};
+
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
+  if(d.c)setCat(d.c);
+  if(d.go)setCat(d.go);
+  if(d.add){cart[d.add]=(cart[d.add]||0)+1;drawCart();toast("Added to cart")}
+  if(d.inc){cart[d.inc]++;drawCart()}
+  if(d.dec){cart[d.dec]--;if(cart[d.dec]<1)delete cart[d.dec];drawCart()}
+  if(d.rm){delete cart[d.rm];drawCart()}
+});
+$("#openCart").onclick=()=>open(true);$("#closeCart").onclick=()=>open(false);$("#ov").onclick=()=>open(false);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")open(false)});
+["q","cond","sort"].forEach(i=>$("#"+i).addEventListener("input",render));
+$("#co").addEventListener("submit",e=>{
+  e.preventDefault();const ids=Object.keys(cart);if(!ids.length){toast("Your cart is empty");return}
+  let t=0;const items=ids.map(i=>{const x=P.find(y=>y.id==i);t+=x.p*cart[i];return `• ${cart[i]} × ${x.n} (${ksh(x.p)})`}).join("\n");
+  const msg=`New order — Dicepathway\n${items}\nTotal: ${ksh(t)}\n\nName: ${$("#nm").value}\nPhone: ${$("#ph").value}\nLocation: ${$("#loc").value}\nPayment: ${$("#pay").value}`;
+  const url="https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(msg);
+  $("#done").innerHTML=`<div class="ok">${SHOP_WHATSAPP?`<a class="btn" style="width:100%" href="${url}" target="_blank" rel="noopener">Open WhatsApp to send</a>`:"The shop's WhatsApp number isn't set yet."}<button type="button" class="btn ghost" id="cp" style="width:100%;margin-top:8px">Copy order text</button></div>`;
+  $("#cp").onclick=()=>navigator.clipboard.writeText(msg).then(()=>toast("Order copied"),()=>toast("Copy blocked — select the text manually"));
+});
+render();drawCart();
+}
+</script>
+</body>
+</html>
